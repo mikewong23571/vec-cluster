@@ -1,10 +1,10 @@
 [project]
 name = "vec-cluster"
-version = "0.2.0"
+version = "0.2.2"
 description = "Inspect and cluster generic vector features for entities"
 readme = "README.md"
 requires-python = ">=3.10"
-license = { text = "MIT" }
+license = "MIT"
 authors = [{ name = "mikewong23571", email = "mikewong23571@gmail.com" }]
 dependencies = [
   "typer>=0.12.0",

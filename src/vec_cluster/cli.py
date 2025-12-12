@@ -28,36 +28,11 @@ from vec_cluster.core import (
 
 APP_HELP = """Inspect and cluster generic vector features for entities.
 
-Contract (Input)
-- Supported formats: .csv, .parquet, .jsonl (one JSON object per line)
-- Must include an ID column (default: 'id', configurable via --id-col)
-- All other columns are treated as numeric features
-  - default: non-numeric -> NaN -> filled with 0.0 (warned in inspect)
-  - --strict: fail fast on any non-numeric value
-- ID values must be unique (otherwise the tool will error)
+Input: .csv / .parquet / .jsonl (ID column default 'id').
+Preprocess: StandardScaler by default; drop all-zero cols; optional near-constant drop.
+Output: id + cluster (DBSCAN: -1 = outlier); formats csv/parquet/jsonl; optional JSON report.
 
-Contract (Preprocess)
-- Default: StandardScaler on all feature columns (recommended)
-  - disable via --no-scale
-- Optional cleanup:
-  - --drop-allzero: drop all-zero feature columns
-  - --drop-constant: drop near-constant columns (std < --constant-threshold)
-
-Contract (Output)
-- Primary output table columns:
-  - <id-col>
-  - cluster (int)
-    - DBSCAN: cluster = -1 means outlier
-- Output formats: csv (default), parquet, jsonl
-- Optional: --report-out to write a JSON cluster report
-
-Commands
-- inspect: sniff data health, distance distribution, and suggest parameters
-- auto: run a recommended default clustering (HAC + suggested threshold)
-- hac: hierarchical clustering (average linkage, cosine distance)
-- kmeans: k-means clustering
-- dbscan: DBSCAN clustering (cosine distance)
-"""
+Full contract: https://github.com/mikewong23571/vec-cluster/blob/main/docs/design.md"""
 
 EPILOG = """Examples
   vec-cluster inspect features.csv
@@ -72,6 +47,7 @@ app = typer.Typer(
     no_args_is_help=True,
     help=APP_HELP,
     epilog=EPILOG,
+    context_settings={"max_content_width": 100},
 )
 
 console = Console()

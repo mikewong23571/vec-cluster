@@ -144,4 +144,4 @@ def test_cli_auto_writes_outputs(tmp_path: Path):
 
 
 def test_version_exposed():
-    assert __version__ == "0.2.0"
+    assert __version__ == "0.2.2"
