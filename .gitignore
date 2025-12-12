@@ -1,0 +1,21 @@
+# Bytecode / caches
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual env / uv
+.venv/
+.uv/
+
+# Packaging
+*.egg-info/
+dist/
+build/
+
+# Testing / coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# OS
+.DS_Store
